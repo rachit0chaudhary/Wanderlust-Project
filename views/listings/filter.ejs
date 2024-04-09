@@ -1,0 +1,88 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+
+<div id="filters">
+  <a href="" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
+    </div>
+  </a>
+  <a href="/listings/filters/room" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-bed"></i>
+      <p>Rooms</p>
+    </div>
+  </a>
+  <a
+    href="/listings/filters/historical"
+    class="filter"
+    data-bs-toggle="collapse"
+  >
+    <div class="filter">
+      <i class="fa-solid fa-gopuram"></i>
+      <p>Historicals</p>
+    </div>
+  </a>
+  <a href="/listings/filters/beach" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <p>Beachs</p>
+    </div>
+  </a>
+  <a href="/listings/filters/mountain" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-mountain-sun"></i>
+      <p>Mountains</p>
+    </div>
+  </a>
+  <a href="/listings/filters/camping" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-tents"></i>
+      <p>Camping</p>
+    </div>
+  </a>
+  <a href="/listings/filters/farm" class="filter" data-bs-toggle="collapse">
+    <div class="filter">
+      <i class="fa-solid fa-tractor"></i>
+      <p>Farms</p>
+    </div>
+  </a>
+  <div class="tax-switch">
+    <div class="form-check-reverse form-switch" data-bs-toggle="collapse">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="flexSwitchCheckDefault"
+      />
+      <label class="form-check-label" for="flexSwitchCheckDefault"
+        >Display Taxes</label
+      >
+    </div>
+  </div>
+</div>
+<h3 class="mt-1 mb-1">Here are some sites of your liking</h3>
+
+<div class="row row-cols-lg-3 row-cols-md-3 mt-3 row-cols-sm-2">
+  <% for (listing of property){%>
+  <a href="/listings/<%=listing._id%>">
+    <div class="card col">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="..."
+        style="height: 20rem"
+      />
+      <div class="card-body">
+        <h5 class="card-title"><%=listing.title%></h5>
+        <!-- <p class="card-text"><%=listing.description%></p> -->
+        <p><%=listing.location%></p>
+
+        <% if (listing.price !== null && typeof listing !== 'undefined') { %>
+        <p>&#8377;<%= listing.price.toLocaleString("en-IN") %>/night</p>
+        <% } %>
+      </div>
+    </div>
+  </a>
+  <%}%>
+</div>

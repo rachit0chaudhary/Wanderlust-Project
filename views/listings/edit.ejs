@@ -1,0 +1,78 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+<div class="row">
+  <div class="col-8 offset-3">
+    <h1>EDIT YOUR PROPERTY</h1>
+    <form
+      method="post"
+      action="/listings/<%=property._id%>?_method=PUT"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <textarea name="property[title]" class="form-control" required>
+<%=property.title%></textarea
+        >
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Title is required</div>
+      </div>
+      <br />
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea name="property[description]" class="form-control" required>
+<%=property.description%></textarea
+        >
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Description is required</div>
+      </div>
+      <br />
+      <div class="mb-3 row-cols-lg-3">
+        <br />
+        Image Preview
+        <br />
+        <img src="<%=property.image.url%>" alt="" />
+      </div>
+      <div class="mb-3 row-cols-lg-3">
+        <label for="image" class="form-label">Site image</label>
+        <input name="property[image]" class="form-control" type="file" />
+
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Image is required</div>
+      </div>
+      <br />
+
+      <br />
+      <div class="mb-3 col-6">
+        <label for="price" class="form-label">Price</label>
+        <textarea name="property[price]" class="form-control" required>
+<%=property.price%></textarea
+        >
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Price is required</div>
+      </div>
+      <br />
+      <div class="row">
+        <div class="mb-3 col-4">
+          <label for="location" class="form-label">Location</label>
+          <textarea name="property[location]" class="form-control" required>
+<%=property.location%></textarea
+          ><br />
+          <div class="valid-feedback">Looks good</div>
+          <div class="invalid-feedback">Location is required</div>
+        </div>
+        <div class="mb-3 col-5">
+          <label for="country" class="form-label">Country</label>
+          <textarea name="property[country]" class="form-control" required>
+<%=property.country%></textarea
+          >
+          <div class="valid-feedback">Looks good</div>
+          <div class="invalid-feedback">Country is required</div>
+        </div>
+      </div>
+      <button class="btn btn-dark" style="margin-bottom: 10px">
+        SAVE CHANGES
+      </button>
+    </form>
+  </div>
+</div>

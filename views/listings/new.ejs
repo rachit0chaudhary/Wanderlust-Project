@@ -1,0 +1,98 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+<div class="row">
+  <div class="col-8 offset-2 mt-3">
+    <FORM
+      method="POST"
+      action="/listings"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <br />
+      <h1>LIST YOUR PROPERTY</h1>
+      <div class="mb-3 col-7">
+        <label for="title" class="form-label">Title</label>
+        <TEXTAREA
+          name="listing[title]"
+          placeholder="Title of your property"
+          class="form-control"
+          required
+        ></TEXTAREA>
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Title required</div>
+      </div>
+      <br />
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <TEXTAREA
+          name="listing[description]"
+          placeholder="description of your listing"
+          class="form-control"
+          required
+        ></TEXTAREA>
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Descriptionis required</div>
+      </div>
+      <br />
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Site image</label>
+        <input
+          name="listing[image]"
+          type="file"
+          class="form-control"
+          required
+        />
+      </div>
+      <br />
+      <div class="mb-3 col-6">
+        <label for="price" class="form-label">Price</label>
+        <TEXTAREA
+          name="listing[price]"
+          placeholder="Price/night"
+          class="form-control"
+          required
+        ></TEXTAREA>
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Price required</div>
+      </div>
+      <br />
+      <div class="mb-3 col-6">
+        <p>Category:</p>
+        <select name="listing[category]">
+          <option value="mountain">Mountain</option>
+          <option value="farm">Farm</option>
+          <option value="beach">Beach</option>
+          <option value="camping">Camping</option>
+          <option value="historical">Historical</option>
+          <option value="room">Room</option>
+        </select>
+      </div>
+      <div class="row">
+        <div class="mb-3 col-4">
+          <label for="location" class="form-label">Location</label>
+          <TEXTAREA
+            name="listing[location]"
+            placeholder="Location"
+            class="form-control"
+            required
+          ></TEXTAREA>
+          <div class="valid-feedback">Looks good</div>
+          <div class="invalid-feedback">Location required</div>
+        </div>
+        <br />
+        <div class="mb-3 col-5">
+          <label for="country" class="form-label">Country</label>
+          <TEXTAREA
+            name="listing[country]"
+            placeholder="country"
+            class="form-control"
+            required
+          ></TEXTAREA>
+          <div class="valid-feedback">Looks good</div>
+          <div class="invalid-feedback">Country required</div>
+        </div>
+      </div>
+      <button class="btn btn-dark mb-3">ADD</button>
+    </FORM>
+  </div>
+</div>

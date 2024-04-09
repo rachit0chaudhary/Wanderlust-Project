@@ -1,0 +1,99 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+
+<div id="filters">
+  <a href="" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
+    </div>
+  </a>
+  <a href="/listings/filters/room" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-bed"></i>
+      <p>Rooms</p>
+    </div>
+  </a>
+  <a href="/listings/filters/historical" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-gopuram"></i>
+      <p>Historicals</p>
+    </div>
+  </a>
+  <a href="/listings/filters/beach" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <p>Beachs</p>
+    </div>
+  </a>
+  <a href="/listings/filters/mountain" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-mountain-sun"></i>
+      <p>Mountains</p>
+    </div>
+  </a>
+  <a href="/listings/filters/camping" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-tents"></i>
+      <p>Camping</p>
+    </div>
+  </a>
+  <a href="/listings/filters/farm" class="filter">
+    <div class="filter">
+      <i class="fa-solid fa-tractor"></i>
+      <p>Farms</p>
+    </div>
+  </a>
+  <div class="tax-switch">
+    <div class="form-check-reverse form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="flexSwitchCheckDefault"
+      />
+      <label class="form-check-label" for="flexSwitchCheckDefault"
+        >Display Taxes</label
+      >
+    </div>
+  </div>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-3 mt-3 row-cols-sm-2">
+  <% for (listing of alllisting){%>
+  <a href="/listings/<%=listing._id%>">
+    <div class="card col">
+      <img
+        src="<%=listing.image.url%>"
+        class="card-img-top"
+        alt="..."
+        style="height: 20rem"
+      />
+      <div class="card-body">
+        <h5 class="card-title"><%=listing.title%></h5>
+        <!-- <p class="card-text"><%=listing.description%></p> -->
+        <p><%=listing.location%></p>
+
+        <% if (listing.price !== null && typeof listing !== 'undefined') { %>
+        <p>&#8377;<%= listing.price.toLocaleString("en-IN") %>/night</p>
+        <i class="tax-info">+18% GST</i>
+        <!-- tax info is not an individual iteam on a page its a part of a loop hence we will give it a class not an id -->
+        <% } %>
+      </div>
+    </div>
+  </a>
+  <%}%>
+</div>
+
+<script>
+  let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+  taxSwitch.addEventListener("click", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+    for (let info of taxInfo) {
+      if (info.style.display != "inline") {
+        info.style.display = "inline";
+      } else {
+        info.style.display = "none";
+      }
+    }
+  });
+</script>

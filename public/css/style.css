@@ -1,0 +1,185 @@
+.navbar {
+  height: 5rem;
+  background-color: white;
+}
+
+.fa-brands {
+  color: #fe424d !important;
+  font-size: 2rem;
+}
+.nav-link {
+  color: #222222 !important;
+}
+
+.f-info-links a {
+  margin: 10px;
+  text-decoration: none;
+  color: #222222;
+}
+
+.f-info-links a:hover {
+  text-decoration: underline;
+}
+
+.f-info-links,
+.f-info-socials {
+  width: 100%;
+}
+
+.f-info-socials i {
+  margin: 8px;
+}
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
+}
+
+.fa-facebook {
+  color: #4682b4 !important;
+}
+
+.fa-instagram {
+  color: #ff00ff !important;
+}
+
+.fa-twitter {
+  color: #00bfff !important;
+}
+
+.card {
+  border: none !important;
+  /* width: 410px !important; */
+  margin-bottom: 2rem;
+}
+
+.card-img-top {
+  border-radius: 1rem !important;
+  width: 100%;
+  object-fit: cover;
+}
+.row a {
+  text-decoration: none !important;
+}
+.row a:hover {
+  opacity: 0.7;
+  background-color: white;
+}
+
+.btns {
+  display: flex !important;
+}
+
+.show-img {
+  height: 45vh;
+}
+
+/* #comment {
+  margin-bottom: 15px !important;
+} */
+
+#reviewCard {
+  border: 1px solid black !important;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter {
+  text-align: center;
+  text-decoration: none;
+  color: #ff0616;
+  margin-top: 1rem;
+  margin-right: 2rem;
+  opacity: 0.8;
+  transition: transform 0.3s ease;
+}
+.filter:hover {
+  opacity: 1;
+  cursor: pointer;
+  transform: scale(1.1);
+}
+
+/* Style for the select element */
+select {
+  width: 150px; /* Adjust width as needed */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+
+  font-size: 16px;
+}
+
+/* Style for the options */
+option {
+  background-color: rgba(
+    227,
+    3,
+    3,
+    0.882
+  ); /* Change background color of options to red */
+  color: white; /* Change text color of options to white */
+}
+
+select::-ms-expand {
+  display: none;
+}
+
+select::-webkit-scrollbar {
+  width: 10px;
+  background-color: #ddd; /* Change scrollbar background color */
+  border-radius: 5px;
+}
+
+select::-webkit-scrollbar-thumb {
+  background-color: #555; /* Change scrollbar thumb color */
+  border-radius: 5px;
+}
+
+.tax-info {
+  color: #ff0616;
+  display: none;
+  /* neither it will occupy space by this nor it would we visible */
+}
+
+.tax-switch {
+  border: 1px solid black;
+  border-radius: 1rem;
+  height: 3.5rem;
+  padding: 1rem;
+  margin-left: 13rem;
+  display: flex;
+  align-items: center;
+}
+
+#search {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.btn-search {
+  background-color: #fb0c1c !important;
+  color: white !important;
+  border-radius: 20px !important;
+  padding: 0 1rem 0 1rem !important;
+}
+
+.btn-search:hover {
+  background-color: #e50000 !important;
+  color: white;
+}
+
+.btn-search i {
+  display: inline !important;
+  margin-right: 0.5rem;
+}
+.search-input {
+  border-radius: 20px !important;
+}

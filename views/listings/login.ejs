@@ -1,0 +1,40 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+<div class="row">
+  <div class="col-8 offset-2 mt-3">
+    <FORM
+      method="POST"
+      action="/user/login"
+      class="needs-validation"
+      novalidate
+    >
+      <br />
+      <h1>Login into Wanderlust</h1>
+      <div class="mb-3 col-7">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Username required</div>
+      </div>
+
+      <div class="mb-3 col-7">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Looks good</div>
+        <div class="invalid-feedback">Password required</div>
+      </div>
+      <button class="btn btn-success mb-3">Login</button>
+    </FORM>
+  </div>
+</div>

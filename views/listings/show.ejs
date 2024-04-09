@@ -1,0 +1,152 @@
+<% layout("/layouts/boilerplate.ejs")-%>
+
+<div class="row mt-3">
+  <div class="col-8 offset-2">
+    <h1>PROPERTY</h1>
+  </div>
+  <div class="card col-5 offset-2">
+    <img
+      src="<%=property.image.url%>"
+      alt="listing image"
+      class="card-img-top show-img"
+    />
+    <div class="card-body">
+      <h2><%=property.title%></h2>
+      <br />
+
+      <h4>Owned by <%= property.owner.username %></h4>
+
+      <p class="card-text">
+        <%=property.description%>
+        <br />
+        <br />
+        &#8377;<%=property.price.toLocaleString("en-IN")%>
+        <br />
+        <br />
+        Category: &nbsp;<%=property.category%>
+        <br />
+        <br />
+        <%=property.location%>
+        <br />
+        <br />
+        <%=property.country%>
+      </p>
+    </div>
+  </div>
+  <% if (userinfo && userinfo._id.equals(property.owner._id)){%>
+  <div class="btn btns mb-3">
+    <a
+      href="/listings/<%=property._id%>/edit"
+      class="btn btn-dark col-1 offset-2"
+      >Edit</a
+    >
+    <FORM method="POST" action="/listings/<%=property._id%>?_method=DELETE">
+      <button class="btn btn-dark offset-4">DELETE</button></FORM
+    >
+  </div>
+  <%}%>
+  <hr />
+  <% if(userinfo){%>
+
+  <DIV class="col-8 offset-2">
+    <h4>Leave a review</h4>
+    <form
+      method="POST"
+      action="/listings/<%=property._id%>/review"
+      class="mb-3 needs-validation"
+      novalidate
+    >
+      <div class="mb-3 m3-2">
+        <label for="rating" class="form-label">Rating</label>
+        <fieldset class="starability-heart">
+          <input
+            type="radio"
+            id="no-rate"
+            class="input-no-rate"
+            name="rating"
+            value="0"
+            checked
+            aria-label="No rating."
+          />
+          <input
+            type="radio"
+            id="first-rate1"
+            name="review[rating]"
+            value="1"
+          />
+          <label for="first-rate1" title="Terrible">1 star</label>
+          <input
+            type="radio"
+            id="first-rate2"
+            name="review[rating]"
+            value="2"
+          />
+          <label for="first-rate2" title="Not good">2 stars</label>
+          <input
+            type="radio"
+            id="first-rate3"
+            name="review[rating]"
+            value="3"
+          />
+          <label for="first-rate3" title="Average">3 stars</label>
+          <input
+            type="radio"
+            id="first-rate4"
+            name="review[rating]"
+            value="4"
+          />
+          <label for="first-rate4" title="Very good">4 stars</label>
+          <input
+            type="radio"
+            id="first-rate5"
+            name="review[rating]"
+            value="5"
+          />
+          <label for="first-rate5" title="Amazing">5 stars</label>
+        </fieldset>
+      </div>
+
+      <div class="mb-3 mt-3">
+        <label for="comment" class="form-label">Comment</label>
+        <textarea
+          name="review[comment]"
+          id="comment"
+          cols="22"
+          rows="4"
+          class="form-control"
+          required
+        ></textarea>
+        <div class="invalid-feedback">Please submit some valid comments</div>
+      </div>
+      <button class="btn btn-outline-dark">Submit</button>
+    </form>
+  </DIV>
+  <%}%>
+  <hr />
+  <div class="mb-3 m3-2 col-10 offset-2">
+    <p><b>Reviews</b></p>
+    <div class="row">
+      <% for(let review of property.reviews){%>
+      <div class="card col-5 ms-3 mb-3" id="reviewCard">
+        <div class="card-body">
+          <h5 class="card-title"><%= review.author.username%></h5>
+          <p
+            class="starability-result card-text"
+            data-rating="<%= review.rating%>"
+          ></p>
+          <p class="card-text"><%= review.comment%></p>
+        </div>
+        <% if (userinfo && userinfo._id.equals(review.author._id)){%>
+        <form
+          method="POST"
+          action="/listing/<%=property._id%>/review/<%=review._id%>?_method=DELETE"
+          class="mb-3"
+        >
+          <button class="btn btn-outline-dark">Delete</button>
+        </form>
+        <%}%>
+      </div>
+      <%}%>
+    </div>
+  </div>
+</div>
