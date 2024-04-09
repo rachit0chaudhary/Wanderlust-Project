@@ -2,16 +2,18 @@ const { default: mongoose } = require("mongoose");
 const initData = require("./data.js");
 const Listing = require("../models/listening.js");
 
+const dburll = process.env.ATLAS_URL;
+
 main()
   .then(() => {
     console.log("connected");
   })
   .catch((error) => {
-    console.log("Eroor encountered");
+    console.log(error);
   });
 
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/test");
+  await mongoose.connect(dburll);
 }
 
 const initDB = async () => {

@@ -29,15 +29,6 @@
 .f-info-socials i {
   margin: 8px;
 }
-.f-info {
-  text-align: center;
-  height: 8rem;
-  background-color: #ebebeb;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: space-evenly;
-}
 
 .fa-facebook {
   color: #4682b4 !important;
@@ -182,4 +173,15 @@ select::-webkit-scrollbar-thumb {
 }
 .search-input {
   border-radius: 20px !important;
+}
+
+.f-info {
+  text-align: center;
+  height: 8rem;
+  background-color: #ebebeb;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: space-evenly;
 }
